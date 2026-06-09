@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Calculator JS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+    <div class="bg-white p-8 rounded-[2rem] shadow-2xl w-80 border border-gray-100">
+        
+        <div class="mb-8 text-right px-2">
+            <div class="text-gray-400 text-sm font-medium mb-1" id="print"></div>
+            <div class="text-gray-800 text-5xl font-bold tracking-tight" id="print"></div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4">
+            
+            <button class="bg-gray-100 hover:bg-gray-200 text-red-500 font-bold p-4 rounded-2xl transition-colors" onclick="vt('')">C</button>
+            <button class="bg-gray-100 hover:bg-gray-200 text-blue-600 font-bold p-4 rounded-2xl transition-colors">+/-</button>
+            <button class="bg-gray-100 hover:bg-gray-200 text-blue-600 font-bold p-4 rounded-2xl transition-colors">%</button>
+            <button class="bg-blue-600 hover:bg-blue-700 text-white font-bold p-4 rounded-2xl transition-all shadow-md"onclick ="operatorr('/')">÷</button>
+
+            <button class="bg-gray-50 hover:bg-gray-100 text-gray-700 font-semibold p-4 rounded-2xl transition-colors" onclick="numbers('7')">7</button>
+            <button class="bg-gray-50 hover:bg-gray-100 text-gray-700 font-semibold p-4 rounded-2xl transition-colors"onclick="numbers('8')">8</button>
+            <button class="bg-gray-50 hover:bg-gray-100 text-gray-700 font-semibold p-4 rounded-2xl transition-colors" onclick="numbers('9')">9</button>
+            <button class="bg-blue-600 hover:bg-blue-700 text-white font-bold p-4 rounded-2xl transition-all shadow-md" onclick="operatorr('*')">×</button>
+
+            <button class="bg-gray-50 hover:bg-gray-100 text-gray-700 font-semibold p-4 rounded-2xl transition-colors" onclick="numbers('4')">4</button>
+            <button class="bg-gray-50 hover:bg-gray-100 text-gray-700 font-semibold p-4 rounded-2xl transition-colors" onclick="numbers('5')">5</button>
+            <button class="bg-gray-50 hover:bg-gray-100 text-gray-700 font-semibold p-4 rounded-2xl transition-colors" onclick="numbers('6')">6</button>
+            <button class="bg-blue-600 hover:bg-blue-700 text-white font-bold p-4 rounded-2xl transition-all shadow-md" onclick="operatorr('-')">-</button>
+
+            <button class="bg-gray-50 hover:bg-gray-100 text-gray-700 font-semibold p-4 rounded-2xl transition-colors" onclick="numbers('1')">1</button>
+            <button class="bg-gray-50 hover:bg-gray-100 text-gray-700 font-semibold p-4 rounded-2xl transition-colors" onclick="numbers('2')">2</button>
+            <button class="bg-gray-50 hover:bg-gray-100 text-gray-700 font-semibold p-4 rounded-2xl transition-colors" onclick="numbers('3')">3</button>
+            <button class="bg-blue-600 hover:bg-blue-700 text-white font-bold p-4 rounded-2xl transition-all shadow-md" onclick="operatorr('+')">+</button>
+
+            <button class="bg-gray-50 hover:bg-gray-100 text-gray-700 font-semibold p-4 rounded-2xl transition-colors" onclick="numbers(0)">0</button>
+            <button class="bg-gray-50 hover:bg-gray-100 text-gray-700 font-semibold p-4 rounded-2xl transition-colors" onclick="operatorr('.')">.</button>
+            <button class="col-span-2 bg-blue-600 hover:bg-blue-700 text-white font-bold p-4 rounded-2xl transition-all shadow-lg shadow-blue-200" onclick="calculation()">=</button>
+        </div>
+    </div>
+</body>
+	<script>
+		
+		var num1 =  "";
+		var operators = ""  ;
+		var num2 = "" ;
+		var result =  "";
+		var four = document.getElementById('print');
+			
+			function vt(a) {
+		
+				if (a == "") {
+					num1 = "";
+					operators = "" ;
+					num2 ="";
+					document.getElementById('print').innerHTML = "";
+				 }
+				 
+			}
+
+			function numbers (b) {
+				if (operators === "") {
+					num1 += b;
+				}else {
+					num2 += b ;
+				}
+				document.getElementById('print').innerHTML += b ;
+
+				 console.log(num1 + "num1");
+				 console.log(num2 + "num2");
+			}	
+			
+			function operatorr (c) {
+			
+				if (num1 !== "") {
+					operators += c ;
+					console.log(true)
+				}else{
+					console.log(false)
+				}
+				document.getElementById('print').innerHTML += c ;
+				console.log(operators);
+				
+			}
+		
+			function calculation () {
+				
+					if (operators ===  "+")  {
+					
+						result =  Number (num1) +  Number (num2);    // Number("8" + "8"); Number("88") = 88;
+						
+						//console.log(typeof(num1));
+				}	
+					else if (operators === "-") {
+						
+						result = num1 - num2 ;
+					
+				}
+					else if (operators === "*") {
+						
+						result = num1 * num2 ;
+					
+				}
+					else if (operators === "/") {
+						
+						result = num1 / num2 ;
+					
+				}
+						num1 = result;
+						operators = "";
+						num2 = "";
+				
+					document.getElementById('print').innerHTML = result ;	
+			}	
+				
+					   
+					<!-- console.log(d) -->
+		
+	</script>
+</html>		
+				<!-- let a = 3; -->
+				<!-- let b = Number("Ajit"); //  -->
+				
+				<!-- let c = a + b; // 7 -->
